@@ -12,6 +12,7 @@ import {
   LoginFormValues,
   loginSchema,
 } from "@/features/auth/schemas/login.schema";
+import { authClient } from "@/lib/better-auth/auth-client";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -29,7 +30,22 @@ export default function LoginPage() {
     },
   });
 
-  async function onSubmit(values: LoginFormValues) {}
+  async function onSubmit(values: LoginFormValues) {
+    try {
+      const { error } = await authClient.signIn.email({
+        email: values.email,
+        password: values.password,
+      });
+
+      if (error) {
+        setServerError(error?.message ?? "invalid");
+        return;
+      }
+
+      router.replace("/");
+      router.refresh();
+    } catch {}
+  }
 
   return (
     <AuthLayout

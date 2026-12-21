@@ -1,0 +1,4396 @@
+// import { NextResponse } from "next/server";
+// import type { NextRequest } from "next/server";
+
+// const publicRoutes = ["/login", "/register"];
+// const privateRoutes = ["/"];
+
+// export function proxy(request: NextRequest) {
+//   auth.api.getsess;
+//   return NextResponse.redirect(new URL("/home", request.url));
+// }
+
+// // Alternatively, you can use a default export:
+// // export default function proxy(request: NextRequest) { ... }
+
+// export const config = {
+//   matcher: "/about/:path*",
+// };
+
+import { NextResponse } from "next/server";
+import type { NextRequest } from "next/server";
+import { auth } from "@/lib/better-auth/auth";
+
+// Routes accessible without login
+const publicRoutes = ["/login", "/register"];
+
+// Routes accessible only after login
+const privateRoutes = ["/", "/dashboard"];
+
+export async function proxy(request: NextRequest) {
+  const { pathname } = request.nextUrl;
+
+  // Check whether the user has a valid session
+  const session = await auth.api.getSession({
+    headers: request.headers,
+  });
+
+  const isLoggedIn = !!session;
+
+  // Check the current route
+  const isPublicRoute = publicRoutes.includes(pathname);
+
+  const isPrivateRoute = privateRoutes.some(
+    (route) => pathname === route || pathname.startsWith(`${route}/`),
+  );
+
+  // 1. Logged-in users should not access login/register pages
+  if (isLoggedIn && isPublicRoute) {
+    return NextResponse.redirect(new URL("/dashboard", request.url));
+  }
+
+  // 2. Guests should not access private pages
+  if (!isLoggedIn && isPrivateRoute) {
+    return NextResponse.redirect(new URL("/login", request.url));
+  }
+
+  // 3. Allow access
+  return NextResponse.next();
+}
+
+export const config = {
+  matcher: ["/((?!api/auth|_next/static|_next/image|favicon.ico).*)"],
+};
+
+/* CODEDRAWER:BEGIN
+{
+  "version": 1,
+  "objects": [
+    {
+      "type": "pen",
+      "color": "#00ff00",
+      "width": 3,
+      "points": [
+        {
+          "x": 390,
+          "y": 1155.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 7
+        },
+        {
+          "x": 392,
+          "y": 1154.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 6
+        },
+        {
+          "x": 395,
+          "y": 1154.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 6
+        },
+        {
+          "x": 403,
+          "y": 1153.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 5
+        },
+        {
+          "x": 407,
+          "y": 1153.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 5
+        },
+        {
+          "x": 412,
+          "y": 1154.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 6
+        },
+        {
+          "x": 417,
+          "y": 1154.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 6
+        },
+        {
+          "x": 422,
+          "y": 1154.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 6
+        },
+        {
+          "x": 426,
+          "y": 1155.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 7
+        },
+        {
+          "x": 431,
+          "y": 1156.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 8
+        },
+        {
+          "x": 435,
+          "y": 1157.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 9
+        },
+        {
+          "x": 439,
+          "y": 1158.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 10
+        },
+        {
+          "x": 443,
+          "y": 1159.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 11
+        },
+        {
+          "x": 446,
+          "y": 1161.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 13
+        },
+        {
+          "x": 449,
+          "y": 1162.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 14
+        },
+        {
+          "x": 453,
+          "y": 1164.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 16
+        },
+        {
+          "x": 455,
+          "y": 1165.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 17
+        },
+        {
+          "x": 456,
+          "y": 1166.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 18
+        },
+        {
+          "x": 457,
+          "y": 1149.1999999999998,
+          "anchorLine": 62,
+          "anchorOffset": 0.8000000000000114
+        },
+        {
+          "x": 457,
+          "y": 1149.1999999999998,
+          "anchorLine": 62,
+          "anchorOffset": 0.8000000000000114
+        },
+        {
+          "x": 458,
+          "y": 1150.1999999999998,
+          "anchorLine": 62,
+          "anchorOffset": 1.8000000000000114
+        },
+        {
+          "x": 458,
+          "y": 1152.1999999999998,
+          "anchorLine": 62,
+          "anchorOffset": 3.8000000000000114
+        },
+        {
+          "x": 459,
+          "y": 1153.1999999999998,
+          "anchorLine": 62,
+          "anchorOffset": 4.800000000000011
+        },
+        {
+          "x": 459,
+          "y": 1154.1999999999998,
+          "anchorLine": 62,
+          "anchorOffset": 5.800000000000011
+        },
+        {
+          "x": 459,
+          "y": 1156.1999999999998,
+          "anchorLine": 62,
+          "anchorOffset": 7.800000000000011
+        },
+        {
+          "x": 459,
+          "y": 1157.1999999999998,
+          "anchorLine": 62,
+          "anchorOffset": 8.800000000000011
+        },
+        {
+          "x": 459,
+          "y": 1159.1999999999998,
+          "anchorLine": 62,
+          "anchorOffset": 10.800000000000011
+        },
+        {
+          "x": 459,
+          "y": 1161.1999999999998,
+          "anchorLine": 62,
+          "anchorOffset": 12.800000000000011
+        },
+        {
+          "x": 459,
+          "y": 1163.1999999999998,
+          "anchorLine": 62,
+          "anchorOffset": 14.800000000000011
+        },
+        {
+          "x": 459,
+          "y": 1164.1999999999998,
+          "anchorLine": 62,
+          "anchorOffset": 15.800000000000011
+        },
+        {
+          "x": 460,
+          "y": 1166.1999999999998,
+          "anchorLine": 62,
+          "anchorOffset": 17.80000000000001
+        },
+        {
+          "x": 460,
+          "y": 1152,
+          "anchorLine": 62,
+          "anchorOffset": 3.6000000000000227
+        },
+        {
+          "x": 461,
+          "y": 1155,
+          "anchorLine": 62,
+          "anchorOffset": 6.600000000000023
+        },
+        {
+          "x": 462,
+          "y": 1157,
+          "anchorLine": 62,
+          "anchorOffset": 8.600000000000023
+        },
+        {
+          "x": 463,
+          "y": 1160,
+          "anchorLine": 62,
+          "anchorOffset": 11.600000000000023
+        },
+        {
+          "x": 464,
+          "y": 1163,
+          "anchorLine": 62,
+          "anchorOffset": 14.600000000000023
+        },
+        {
+          "x": 465,
+          "y": 1166,
+          "anchorLine": 62,
+          "anchorOffset": 17.600000000000023
+        },
+        {
+          "x": 466,
+          "y": 1150.7999999999997,
+          "anchorLine": 62,
+          "anchorOffset": 2.3999999999999773
+        },
+        {
+          "x": 467,
+          "y": 1152.7999999999997,
+          "anchorLine": 62,
+          "anchorOffset": 4.399999999999977
+        },
+        {
+          "x": 468,
+          "y": 1155.7999999999997,
+          "anchorLine": 62,
+          "anchorOffset": 7.399999999999977
+        },
+        {
+          "x": 469,
+          "y": 1157.7999999999997,
+          "anchorLine": 62,
+          "anchorOffset": 9.399999999999977
+        },
+        {
+          "x": 470,
+          "y": 1159.7999999999997,
+          "anchorLine": 62,
+          "anchorOffset": 11.399999999999977
+        },
+        {
+          "x": 471,
+          "y": 1162.7999999999997,
+          "anchorLine": 62,
+          "anchorOffset": 14.399999999999977
+        },
+        {
+          "x": 472,
+          "y": 1164.7999999999997,
+          "anchorLine": 62,
+          "anchorOffset": 16.399999999999977
+        },
+        {
+          "x": 474,
+          "y": 1148.6,
+          "anchorLine": 62,
+          "anchorOffset": 0.20000000000004547
+        },
+        {
+          "x": 475,
+          "y": 1149.6,
+          "anchorLine": 62,
+          "anchorOffset": 1.2000000000000455
+        },
+        {
+          "x": 477,
+          "y": 1151.6,
+          "anchorLine": 62,
+          "anchorOffset": 3.2000000000000455
+        },
+        {
+          "x": 479,
+          "y": 1154.6,
+          "anchorLine": 62,
+          "anchorOffset": 6.2000000000000455
+        },
+        {
+          "x": 481,
+          "y": 1156.6,
+          "anchorLine": 62,
+          "anchorOffset": 8.200000000000045
+        },
+        {
+          "x": 483,
+          "y": 1158.6,
+          "anchorLine": 62,
+          "anchorOffset": 10.200000000000045
+        },
+        {
+          "x": 486,
+          "y": 1160.6,
+          "anchorLine": 62,
+          "anchorOffset": 12.200000000000045
+        },
+        {
+          "x": 489,
+          "y": 1162.6,
+          "anchorLine": 62,
+          "anchorOffset": 14.200000000000045
+        },
+        {
+          "x": 493,
+          "y": 1164.6,
+          "anchorLine": 62,
+          "anchorOffset": 16.200000000000045
+        },
+        {
+          "x": 497,
+          "y": 1148.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 0
+        },
+        {
+          "x": 501,
+          "y": 1150.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 2
+        },
+        {
+          "x": 506,
+          "y": 1152.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 4
+        },
+        {
+          "x": 510,
+          "y": 1154.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 6
+        },
+        {
+          "x": 515,
+          "y": 1155.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 7
+        },
+        {
+          "x": 519,
+          "y": 1156.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 8
+        },
+        {
+          "x": 522,
+          "y": 1156.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 8
+        },
+        {
+          "x": 526,
+          "y": 1157.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 9
+        },
+        {
+          "x": 529,
+          "y": 1157.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 9
+        },
+        {
+          "x": 532,
+          "y": 1157.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 9
+        },
+        {
+          "x": 533,
+          "y": 1158.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 10
+        },
+        {
+          "x": 535,
+          "y": 1158.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 10
+        },
+        {
+          "x": 536,
+          "y": 1158.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 10
+        },
+        {
+          "x": 537,
+          "y": 1158.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 10
+        },
+        {
+          "x": 538,
+          "y": 1157.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 9
+        },
+        {
+          "x": 538,
+          "y": 1157.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 9
+        },
+        {
+          "x": 539,
+          "y": 1157.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 9
+        },
+        {
+          "x": 539,
+          "y": 1157.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 9
+        },
+        {
+          "x": 539,
+          "y": 1157.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 9
+        },
+        {
+          "x": 539,
+          "y": 1157.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 9
+        },
+        {
+          "x": 538,
+          "y": 1157.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 9
+        },
+        {
+          "x": 538,
+          "y": 1157.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 9
+        },
+        {
+          "x": 537,
+          "y": 1158.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 10
+        },
+        {
+          "x": 536,
+          "y": 1158.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 10
+        },
+        {
+          "x": 536,
+          "y": 1158.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 10
+        },
+        {
+          "x": 535,
+          "y": 1159.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 11
+        },
+        {
+          "x": 534,
+          "y": 1159.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 11
+        },
+        {
+          "x": 533,
+          "y": 1160.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 12
+        },
+        {
+          "x": 533,
+          "y": 1160.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 12
+        },
+        {
+          "x": 532,
+          "y": 1161.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 13
+        },
+        {
+          "x": 530,
+          "y": 1162.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 14
+        },
+        {
+          "x": 529,
+          "y": 1163.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 15
+        },
+        {
+          "x": 529,
+          "y": 1163.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 15
+        },
+        {
+          "x": 529,
+          "y": 1164.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 16
+        },
+        {
+          "x": 528,
+          "y": 1164.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 16
+        },
+        {
+          "x": 528,
+          "y": 1165.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 17
+        },
+        {
+          "x": 527,
+          "y": 1165.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 17
+        },
+        {
+          "x": 527,
+          "y": 1166.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 18
+        },
+        {
+          "x": 527,
+          "y": 1166.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 18
+        },
+        {
+          "x": 527,
+          "y": 1149.1999999999998,
+          "anchorLine": 62,
+          "anchorOffset": 0.8000000000000114
+        },
+        {
+          "x": 527,
+          "y": 1149.1999999999998,
+          "anchorLine": 62,
+          "anchorOffset": 0.8000000000000114
+        },
+        {
+          "x": 528,
+          "y": 1150.1999999999998,
+          "anchorLine": 62,
+          "anchorOffset": 1.8000000000000114
+        },
+        {
+          "x": 529,
+          "y": 1150.1999999999998,
+          "anchorLine": 62,
+          "anchorOffset": 1.8000000000000114
+        },
+        {
+          "x": 530,
+          "y": 1151.1999999999998,
+          "anchorLine": 62,
+          "anchorOffset": 2.8000000000000114
+        },
+        {
+          "x": 532,
+          "y": 1152.1999999999998,
+          "anchorLine": 62,
+          "anchorOffset": 3.8000000000000114
+        },
+        {
+          "x": 535,
+          "y": 1153.1999999999998,
+          "anchorLine": 62,
+          "anchorOffset": 4.800000000000011
+        },
+        {
+          "x": 537,
+          "y": 1154.1999999999998,
+          "anchorLine": 62,
+          "anchorOffset": 5.800000000000011
+        },
+        {
+          "x": 541,
+          "y": 1156.1999999999998,
+          "anchorLine": 62,
+          "anchorOffset": 7.800000000000011
+        },
+        {
+          "x": 545,
+          "y": 1157.1999999999998,
+          "anchorLine": 62,
+          "anchorOffset": 8.800000000000011
+        },
+        {
+          "x": 549,
+          "y": 1158.1999999999998,
+          "anchorLine": 62,
+          "anchorOffset": 9.800000000000011
+        },
+        {
+          "x": 553,
+          "y": 1160.1999999999998,
+          "anchorLine": 62,
+          "anchorOffset": 11.800000000000011
+        },
+        {
+          "x": 556,
+          "y": 1161.1999999999998,
+          "anchorLine": 62,
+          "anchorOffset": 12.800000000000011
+        },
+        {
+          "x": 560,
+          "y": 1162.1999999999998,
+          "anchorLine": 62,
+          "anchorOffset": 13.800000000000011
+        },
+        {
+          "x": 563,
+          "y": 1162.1999999999998,
+          "anchorLine": 62,
+          "anchorOffset": 13.800000000000011
+        },
+        {
+          "x": 566,
+          "y": 1163.1999999999998,
+          "anchorLine": 62,
+          "anchorOffset": 14.800000000000011
+        },
+        {
+          "x": 568,
+          "y": 1164.1999999999998,
+          "anchorLine": 62,
+          "anchorOffset": 15.800000000000011
+        },
+        {
+          "x": 571,
+          "y": 1165.1999999999998,
+          "anchorLine": 62,
+          "anchorOffset": 16.80000000000001
+        },
+        {
+          "x": 573,
+          "y": 1165.1999999999998,
+          "anchorLine": 62,
+          "anchorOffset": 16.80000000000001
+        },
+        {
+          "x": 575,
+          "y": 1166.1999999999998,
+          "anchorLine": 62,
+          "anchorOffset": 17.80000000000001
+        },
+        {
+          "x": 578,
+          "y": 1149,
+          "anchorLine": 62,
+          "anchorOffset": 0.6000000000000227
+        },
+        {
+          "x": 580,
+          "y": 1150,
+          "anchorLine": 62,
+          "anchorOffset": 1.6000000000000227
+        },
+        {
+          "x": 583,
+          "y": 1151,
+          "anchorLine": 62,
+          "anchorOffset": 2.6000000000000227
+        },
+        {
+          "x": 585,
+          "y": 1152,
+          "anchorLine": 62,
+          "anchorOffset": 3.6000000000000227
+        },
+        {
+          "x": 587,
+          "y": 1153,
+          "anchorLine": 62,
+          "anchorOffset": 4.600000000000023
+        },
+        {
+          "x": 589,
+          "y": 1154,
+          "anchorLine": 62,
+          "anchorOffset": 5.600000000000023
+        },
+        {
+          "x": 591,
+          "y": 1155,
+          "anchorLine": 62,
+          "anchorOffset": 6.600000000000023
+        },
+        {
+          "x": 593,
+          "y": 1156,
+          "anchorLine": 62,
+          "anchorOffset": 7.600000000000023
+        },
+        {
+          "x": 595,
+          "y": 1157,
+          "anchorLine": 62,
+          "anchorOffset": 8.600000000000023
+        },
+        {
+          "x": 598,
+          "y": 1159,
+          "anchorLine": 62,
+          "anchorOffset": 10.600000000000023
+        },
+        {
+          "x": 600,
+          "y": 1161,
+          "anchorLine": 62,
+          "anchorOffset": 12.600000000000023
+        },
+        {
+          "x": 602,
+          "y": 1163,
+          "anchorLine": 62,
+          "anchorOffset": 14.600000000000023
+        },
+        {
+          "x": 604,
+          "y": 1165,
+          "anchorLine": 62,
+          "anchorOffset": 16.600000000000023
+        },
+        {
+          "x": 607,
+          "y": 1168,
+          "anchorLine": 63,
+          "anchorOffset": 1.400000000000034
+        },
+        {
+          "x": 608,
+          "y": 1170,
+          "anchorLine": 63,
+          "anchorOffset": 3.400000000000034
+        },
+        {
+          "x": 611,
+          "y": 1173,
+          "anchorLine": 63,
+          "anchorOffset": 6.400000000000034
+        },
+        {
+          "x": 613,
+          "y": 1175,
+          "anchorLine": 63,
+          "anchorOffset": 8.400000000000034
+        },
+        {
+          "x": 614,
+          "y": 1177,
+          "anchorLine": 63,
+          "anchorOffset": 10.400000000000034
+        },
+        {
+          "x": 616,
+          "y": 1179,
+          "anchorLine": 63,
+          "anchorOffset": 12.400000000000034
+        },
+        {
+          "x": 617,
+          "y": 1181,
+          "anchorLine": 63,
+          "anchorOffset": 14.400000000000034
+        },
+        {
+          "x": 618,
+          "y": 1184,
+          "anchorLine": 63,
+          "anchorOffset": 17.400000000000034
+        },
+        {
+          "x": 620,
+          "y": 1187,
+          "anchorLine": 64,
+          "anchorOffset": 2.1999999999999886
+        },
+        {
+          "x": 621,
+          "y": 1189,
+          "anchorLine": 64,
+          "anchorOffset": 4.199999999999989
+        },
+        {
+          "x": 623,
+          "y": 1192,
+          "anchorLine": 64,
+          "anchorOffset": 7.199999999999989
+        },
+        {
+          "x": 624,
+          "y": 1194,
+          "anchorLine": 64,
+          "anchorOffset": 9.199999999999989
+        },
+        {
+          "x": 625,
+          "y": 1197,
+          "anchorLine": 64,
+          "anchorOffset": 12.199999999999989
+        },
+        {
+          "x": 626,
+          "y": 1201,
+          "anchorLine": 64,
+          "anchorOffset": 16.19999999999999
+        },
+        {
+          "x": 627,
+          "y": 1204,
+          "anchorLine": 65,
+          "anchorOffset": 1
+        },
+        {
+          "x": 628,
+          "y": 1209,
+          "anchorLine": 65,
+          "anchorOffset": 6
+        },
+        {
+          "x": 629,
+          "y": 1213,
+          "anchorLine": 65,
+          "anchorOffset": 10
+        },
+        {
+          "x": 629,
+          "y": 1217,
+          "anchorLine": 65,
+          "anchorOffset": 14
+        },
+        {
+          "x": 629,
+          "y": 1222,
+          "anchorLine": 66,
+          "anchorOffset": 0.8000000000000114
+        },
+        {
+          "x": 629,
+          "y": 1227,
+          "anchorLine": 66,
+          "anchorOffset": 5.800000000000011
+        },
+        {
+          "x": 629,
+          "y": 1231,
+          "anchorLine": 66,
+          "anchorOffset": 9.800000000000011
+        },
+        {
+          "x": 629,
+          "y": 1235,
+          "anchorLine": 66,
+          "anchorOffset": 13.800000000000011
+        },
+        {
+          "x": 629,
+          "y": 1240,
+          "anchorLine": 67,
+          "anchorOffset": 0.6000000000000227
+        },
+        {
+          "x": 629,
+          "y": 1246,
+          "anchorLine": 67,
+          "anchorOffset": 6.600000000000023
+        },
+        {
+          "x": 628,
+          "y": 1254,
+          "anchorLine": 67,
+          "anchorOffset": 14.600000000000023
+        },
+        {
+          "x": 627,
+          "y": 1260,
+          "anchorLine": 68,
+          "anchorOffset": 2.400000000000034
+        },
+        {
+          "x": 626,
+          "y": 1267,
+          "anchorLine": 68,
+          "anchorOffset": 9.400000000000034
+        },
+        {
+          "x": 624,
+          "y": 1273,
+          "anchorLine": 68,
+          "anchorOffset": 15.400000000000034
+        },
+        {
+          "x": 622,
+          "y": 1279,
+          "anchorLine": 69,
+          "anchorOffset": 3.2000000000000455
+        },
+        {
+          "x": 620,
+          "y": 1283,
+          "anchorLine": 69,
+          "anchorOffset": 7.2000000000000455
+        },
+        {
+          "x": 617,
+          "y": 1287,
+          "anchorLine": 69,
+          "anchorOffset": 11.200000000000045
+        },
+        {
+          "x": 615,
+          "y": 1291,
+          "anchorLine": 69,
+          "anchorOffset": 15.200000000000045
+        },
+        {
+          "x": 612,
+          "y": 1294,
+          "anchorLine": 70,
+          "anchorOffset": 0
+        },
+        {
+          "x": 609,
+          "y": 1297,
+          "anchorLine": 70,
+          "anchorOffset": 3
+        },
+        {
+          "x": 606,
+          "y": 1299,
+          "anchorLine": 70,
+          "anchorOffset": 5
+        },
+        {
+          "x": 604,
+          "y": 1301,
+          "anchorLine": 70,
+          "anchorOffset": 7
+        },
+        {
+          "x": 601,
+          "y": 1302,
+          "anchorLine": 70,
+          "anchorOffset": 8
+        },
+        {
+          "x": 598,
+          "y": 1303,
+          "anchorLine": 70,
+          "anchorOffset": 9
+        },
+        {
+          "x": 596,
+          "y": 1304,
+          "anchorLine": 70,
+          "anchorOffset": 10
+        },
+        {
+          "x": 593,
+          "y": 1305,
+          "anchorLine": 70,
+          "anchorOffset": 11
+        },
+        {
+          "x": 590,
+          "y": 1306,
+          "anchorLine": 70,
+          "anchorOffset": 12
+        },
+        {
+          "x": 587,
+          "y": 1307,
+          "anchorLine": 70,
+          "anchorOffset": 13
+        },
+        {
+          "x": 583,
+          "y": 1308,
+          "anchorLine": 70,
+          "anchorOffset": 14
+        },
+        {
+          "x": 580,
+          "y": 1309,
+          "anchorLine": 70,
+          "anchorOffset": 15
+        },
+        {
+          "x": 576,
+          "y": 1310,
+          "anchorLine": 70,
+          "anchorOffset": 16
+        },
+        {
+          "x": 572,
+          "y": 1311,
+          "anchorLine": 70,
+          "anchorOffset": 17
+        },
+        {
+          "x": 564,
+          "y": 1312,
+          "anchorLine": 70,
+          "anchorOffset": 18
+        },
+        {
+          "x": 559,
+          "y": 1312,
+          "anchorLine": 70,
+          "anchorOffset": 18
+        },
+        {
+          "x": 556,
+          "y": 1312,
+          "anchorLine": 70,
+          "anchorOffset": 18
+        },
+        {
+          "x": 552,
+          "y": 1311,
+          "anchorLine": 70,
+          "anchorOffset": 17
+        },
+        {
+          "x": 549,
+          "y": 1310,
+          "anchorLine": 70,
+          "anchorOffset": 16
+        },
+        {
+          "x": 546,
+          "y": 1309,
+          "anchorLine": 70,
+          "anchorOffset": 15
+        },
+        {
+          "x": 544,
+          "y": 1307,
+          "anchorLine": 70,
+          "anchorOffset": 13
+        },
+        {
+          "x": 542,
+          "y": 1306,
+          "anchorLine": 70,
+          "anchorOffset": 12
+        },
+        {
+          "x": 540,
+          "y": 1305,
+          "anchorLine": 70,
+          "anchorOffset": 11
+        },
+        {
+          "x": 539,
+          "y": 1304,
+          "anchorLine": 70,
+          "anchorOffset": 10
+        },
+        {
+          "x": 538,
+          "y": 1302,
+          "anchorLine": 70,
+          "anchorOffset": 8
+        },
+        {
+          "x": 537,
+          "y": 1301,
+          "anchorLine": 70,
+          "anchorOffset": 7
+        },
+        {
+          "x": 536,
+          "y": 1300,
+          "anchorLine": 70,
+          "anchorOffset": 6
+        },
+        {
+          "x": 535,
+          "y": 1299,
+          "anchorLine": 70,
+          "anchorOffset": 5
+        },
+        {
+          "x": 535,
+          "y": 1298,
+          "anchorLine": 70,
+          "anchorOffset": 4
+        },
+        {
+          "x": 535,
+          "y": 1297,
+          "anchorLine": 70,
+          "anchorOffset": 3
+        },
+        {
+          "x": 535,
+          "y": 1296,
+          "anchorLine": 70,
+          "anchorOffset": 2
+        },
+        {
+          "x": 535,
+          "y": 1295,
+          "anchorLine": 70,
+          "anchorOffset": 1
+        },
+        {
+          "x": 535,
+          "y": 1295,
+          "anchorLine": 70,
+          "anchorOffset": 1
+        }
+      ]
+    },
+    {
+      "type": "pen",
+      "color": "#00ff00",
+      "width": 3,
+      "points": [
+        {
+          "x": 277,
+          "y": 1157.7999999999997,
+          "anchorLine": 62,
+          "anchorOffset": 9.399999999999977
+        },
+        {
+          "x": 278,
+          "y": 1157.7999999999997,
+          "anchorLine": 62,
+          "anchorOffset": 9.399999999999977
+        },
+        {
+          "x": 281,
+          "y": 1157.7999999999997,
+          "anchorLine": 62,
+          "anchorOffset": 9.399999999999977
+        },
+        {
+          "x": 289,
+          "y": 1158.7999999999997,
+          "anchorLine": 62,
+          "anchorOffset": 10.399999999999977
+        },
+        {
+          "x": 299,
+          "y": 1159.7999999999997,
+          "anchorLine": 62,
+          "anchorOffset": 11.399999999999977
+        },
+        {
+          "x": 304,
+          "y": 1160.7999999999997,
+          "anchorLine": 62,
+          "anchorOffset": 12.399999999999977
+        },
+        {
+          "x": 309,
+          "y": 1160.7999999999997,
+          "anchorLine": 62,
+          "anchorOffset": 12.399999999999977
+        },
+        {
+          "x": 313,
+          "y": 1161.7999999999997,
+          "anchorLine": 62,
+          "anchorOffset": 13.399999999999977
+        },
+        {
+          "x": 317,
+          "y": 1162.7999999999997,
+          "anchorLine": 62,
+          "anchorOffset": 14.399999999999977
+        },
+        {
+          "x": 320,
+          "y": 1163.7999999999997,
+          "anchorLine": 62,
+          "anchorOffset": 15.399999999999977
+        },
+        {
+          "x": 323,
+          "y": 1164.7999999999997,
+          "anchorLine": 62,
+          "anchorOffset": 16.399999999999977
+        },
+        {
+          "x": 326,
+          "y": 1165.7999999999997,
+          "anchorLine": 62,
+          "anchorOffset": 17.399999999999977
+        },
+        {
+          "x": 328,
+          "y": 1148.6,
+          "anchorLine": 62,
+          "anchorOffset": 0.20000000000004547
+        },
+        {
+          "x": 329,
+          "y": 1148.6,
+          "anchorLine": 62,
+          "anchorOffset": 0.20000000000004547
+        },
+        {
+          "x": 330,
+          "y": 1148.6,
+          "anchorLine": 62,
+          "anchorOffset": 0.20000000000004547
+        },
+        {
+          "x": 331,
+          "y": 1149.6,
+          "anchorLine": 62,
+          "anchorOffset": 1.2000000000000455
+        },
+        {
+          "x": 332,
+          "y": 1149.6,
+          "anchorLine": 62,
+          "anchorOffset": 1.2000000000000455
+        },
+        {
+          "x": 332,
+          "y": 1150.6,
+          "anchorLine": 62,
+          "anchorOffset": 2.2000000000000455
+        },
+        {
+          "x": 332,
+          "y": 1150.6,
+          "anchorLine": 62,
+          "anchorOffset": 2.2000000000000455
+        },
+        {
+          "x": 332,
+          "y": 1150.6,
+          "anchorLine": 62,
+          "anchorOffset": 2.2000000000000455
+        },
+        {
+          "x": 332,
+          "y": 1151.6,
+          "anchorLine": 62,
+          "anchorOffset": 3.2000000000000455
+        },
+        {
+          "x": 332,
+          "y": 1152.6,
+          "anchorLine": 62,
+          "anchorOffset": 4.2000000000000455
+        },
+        {
+          "x": 333,
+          "y": 1153.6,
+          "anchorLine": 62,
+          "anchorOffset": 5.2000000000000455
+        },
+        {
+          "x": 333,
+          "y": 1153.6,
+          "anchorLine": 62,
+          "anchorOffset": 5.2000000000000455
+        },
+        {
+          "x": 333,
+          "y": 1154.6,
+          "anchorLine": 62,
+          "anchorOffset": 6.2000000000000455
+        },
+        {
+          "x": 333,
+          "y": 1155.6,
+          "anchorLine": 62,
+          "anchorOffset": 7.2000000000000455
+        },
+        {
+          "x": 333,
+          "y": 1156.6,
+          "anchorLine": 62,
+          "anchorOffset": 8.200000000000045
+        },
+        {
+          "x": 333,
+          "y": 1157.6,
+          "anchorLine": 62,
+          "anchorOffset": 9.200000000000045
+        },
+        {
+          "x": 333,
+          "y": 1157.6,
+          "anchorLine": 62,
+          "anchorOffset": 9.200000000000045
+        },
+        {
+          "x": 332,
+          "y": 1158.6,
+          "anchorLine": 62,
+          "anchorOffset": 10.200000000000045
+        },
+        {
+          "x": 332,
+          "y": 1159.6,
+          "anchorLine": 62,
+          "anchorOffset": 11.200000000000045
+        },
+        {
+          "x": 332,
+          "y": 1160.6,
+          "anchorLine": 62,
+          "anchorOffset": 12.200000000000045
+        },
+        {
+          "x": 332,
+          "y": 1160.6,
+          "anchorLine": 62,
+          "anchorOffset": 12.200000000000045
+        },
+        {
+          "x": 332,
+          "y": 1162.6,
+          "anchorLine": 62,
+          "anchorOffset": 14.200000000000045
+        },
+        {
+          "x": 331,
+          "y": 1163.6,
+          "anchorLine": 62,
+          "anchorOffset": 15.200000000000045
+        },
+        {
+          "x": 331,
+          "y": 1164.6,
+          "anchorLine": 62,
+          "anchorOffset": 16.200000000000045
+        },
+        {
+          "x": 331,
+          "y": 1148.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 0
+        },
+        {
+          "x": 330,
+          "y": 1149.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 1
+        },
+        {
+          "x": 330,
+          "y": 1151.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 3
+        },
+        {
+          "x": 329,
+          "y": 1153.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 5
+        },
+        {
+          "x": 329,
+          "y": 1154.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 6
+        },
+        {
+          "x": 328,
+          "y": 1156.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 8
+        },
+        {
+          "x": 328,
+          "y": 1157.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 9
+        },
+        {
+          "x": 328,
+          "y": 1158.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 10
+        },
+        {
+          "x": 327,
+          "y": 1159.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 11
+        },
+        {
+          "x": 327,
+          "y": 1160.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 12
+        },
+        {
+          "x": 327,
+          "y": 1161.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 13
+        },
+        {
+          "x": 327,
+          "y": 1161.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 13
+        },
+        {
+          "x": 327,
+          "y": 1162.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 14
+        },
+        {
+          "x": 327,
+          "y": 1162.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 14
+        },
+        {
+          "x": 328,
+          "y": 1162.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 14
+        },
+        {
+          "x": 329,
+          "y": 1162.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 14
+        },
+        {
+          "x": 332,
+          "y": 1162.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 14
+        },
+        {
+          "x": 334,
+          "y": 1162.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 14
+        },
+        {
+          "x": 339,
+          "y": 1161.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 13
+        },
+        {
+          "x": 343,
+          "y": 1161.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 13
+        },
+        {
+          "x": 348,
+          "y": 1160.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 12
+        },
+        {
+          "x": 353,
+          "y": 1160.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 12
+        },
+        {
+          "x": 358,
+          "y": 1159.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 11
+        },
+        {
+          "x": 363,
+          "y": 1159.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 11
+        },
+        {
+          "x": 368,
+          "y": 1159.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 11
+        },
+        {
+          "x": 373,
+          "y": 1158.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 10
+        },
+        {
+          "x": 376,
+          "y": 1158.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 10
+        },
+        {
+          "x": 380,
+          "y": 1158.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 10
+        },
+        {
+          "x": 383,
+          "y": 1157.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 9
+        },
+        {
+          "x": 386,
+          "y": 1157.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 9
+        },
+        {
+          "x": 388,
+          "y": 1157.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 9
+        },
+        {
+          "x": 389,
+          "y": 1157.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 9
+        },
+        {
+          "x": 391,
+          "y": 1157.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 9
+        },
+        {
+          "x": 391,
+          "y": 1157.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 9
+        },
+        {
+          "x": 392,
+          "y": 1157.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 9
+        },
+        {
+          "x": 392,
+          "y": 1157.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 9
+        },
+        {
+          "x": 392,
+          "y": 1157.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 9
+        },
+        {
+          "x": 393,
+          "y": 1157.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 9
+        },
+        {
+          "x": 393,
+          "y": 1157.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 9
+        },
+        {
+          "x": 393,
+          "y": 1157.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 9
+        },
+        {
+          "x": 394,
+          "y": 1158.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 10
+        },
+        {
+          "x": 395,
+          "y": 1159.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 11
+        },
+        {
+          "x": 395,
+          "y": 1160.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 12
+        },
+        {
+          "x": 395,
+          "y": 1161.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 13
+        },
+        {
+          "x": 395,
+          "y": 1162.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 14
+        },
+        {
+          "x": 395,
+          "y": 1163.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 15
+        },
+        {
+          "x": 396,
+          "y": 1164.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 16
+        },
+        {
+          "x": 396,
+          "y": 1166.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 18
+        },
+        {
+          "x": 396,
+          "y": 1150.1999999999998,
+          "anchorLine": 62,
+          "anchorOffset": 1.8000000000000114
+        },
+        {
+          "x": 397,
+          "y": 1151.1999999999998,
+          "anchorLine": 62,
+          "anchorOffset": 2.8000000000000114
+        },
+        {
+          "x": 397,
+          "y": 1153.1999999999998,
+          "anchorLine": 62,
+          "anchorOffset": 4.800000000000011
+        },
+        {
+          "x": 397,
+          "y": 1155.1999999999998,
+          "anchorLine": 62,
+          "anchorOffset": 6.800000000000011
+        },
+        {
+          "x": 397,
+          "y": 1157.1999999999998,
+          "anchorLine": 62,
+          "anchorOffset": 8.800000000000011
+        },
+        {
+          "x": 398,
+          "y": 1160.1999999999998,
+          "anchorLine": 62,
+          "anchorOffset": 11.800000000000011
+        },
+        {
+          "x": 398,
+          "y": 1162.1999999999998,
+          "anchorLine": 62,
+          "anchorOffset": 13.800000000000011
+        },
+        {
+          "x": 398,
+          "y": 1164.1999999999998,
+          "anchorLine": 62,
+          "anchorOffset": 15.800000000000011
+        },
+        {
+          "x": 398,
+          "y": 1166.1999999999998,
+          "anchorLine": 62,
+          "anchorOffset": 17.80000000000001
+        },
+        {
+          "x": 399,
+          "y": 1150,
+          "anchorLine": 62,
+          "anchorOffset": 1.6000000000000227
+        },
+        {
+          "x": 399,
+          "y": 1152,
+          "anchorLine": 62,
+          "anchorOffset": 3.6000000000000227
+        },
+        {
+          "x": 399,
+          "y": 1154,
+          "anchorLine": 62,
+          "anchorOffset": 5.600000000000023
+        },
+        {
+          "x": 399,
+          "y": 1156,
+          "anchorLine": 62,
+          "anchorOffset": 7.600000000000023
+        },
+        {
+          "x": 399,
+          "y": 1159,
+          "anchorLine": 62,
+          "anchorOffset": 10.600000000000023
+        },
+        {
+          "x": 399,
+          "y": 1162,
+          "anchorLine": 62,
+          "anchorOffset": 13.600000000000023
+        },
+        {
+          "x": 399,
+          "y": 1164,
+          "anchorLine": 62,
+          "anchorOffset": 15.600000000000023
+        },
+        {
+          "x": 399,
+          "y": 1167,
+          "anchorLine": 63,
+          "anchorOffset": 0.4000000000000341
+        },
+        {
+          "x": 399,
+          "y": 1169,
+          "anchorLine": 63,
+          "anchorOffset": 2.400000000000034
+        },
+        {
+          "x": 400,
+          "y": 1172,
+          "anchorLine": 63,
+          "anchorOffset": 5.400000000000034
+        },
+        {
+          "x": 400,
+          "y": 1173,
+          "anchorLine": 63,
+          "anchorOffset": 6.400000000000034
+        },
+        {
+          "x": 400,
+          "y": 1175,
+          "anchorLine": 63,
+          "anchorOffset": 8.400000000000034
+        },
+        {
+          "x": 400,
+          "y": 1177,
+          "anchorLine": 63,
+          "anchorOffset": 10.400000000000034
+        },
+        {
+          "x": 400,
+          "y": 1178,
+          "anchorLine": 63,
+          "anchorOffset": 11.400000000000034
+        },
+        {
+          "x": 400,
+          "y": 1179,
+          "anchorLine": 63,
+          "anchorOffset": 12.400000000000034
+        },
+        {
+          "x": 400,
+          "y": 1179,
+          "anchorLine": 63,
+          "anchorOffset": 12.400000000000034
+        },
+        {
+          "x": 400,
+          "y": 1180,
+          "anchorLine": 63,
+          "anchorOffset": 13.400000000000034
+        },
+        {
+          "x": 400,
+          "y": 1180,
+          "anchorLine": 63,
+          "anchorOffset": 13.400000000000034
+        },
+        {
+          "x": 400,
+          "y": 1181,
+          "anchorLine": 63,
+          "anchorOffset": 14.400000000000034
+        },
+        {
+          "x": 400,
+          "y": 1181,
+          "anchorLine": 63,
+          "anchorOffset": 14.400000000000034
+        },
+        {
+          "x": 400,
+          "y": 1182,
+          "anchorLine": 63,
+          "anchorOffset": 15.400000000000034
+        },
+        {
+          "x": 400,
+          "y": 1182,
+          "anchorLine": 63,
+          "anchorOffset": 15.400000000000034
+        },
+        {
+          "x": 400,
+          "y": 1183,
+          "anchorLine": 63,
+          "anchorOffset": 16.400000000000034
+        },
+        {
+          "x": 401,
+          "y": 1182,
+          "anchorLine": 63,
+          "anchorOffset": 15.400000000000034
+        },
+        {
+          "x": 401,
+          "y": 1180,
+          "anchorLine": 63,
+          "anchorOffset": 13.400000000000034
+        },
+        {
+          "x": 402,
+          "y": 1178,
+          "anchorLine": 63,
+          "anchorOffset": 11.400000000000034
+        },
+        {
+          "x": 403,
+          "y": 1175,
+          "anchorLine": 63,
+          "anchorOffset": 8.400000000000034
+        },
+        {
+          "x": 404,
+          "y": 1172,
+          "anchorLine": 63,
+          "anchorOffset": 5.400000000000034
+        },
+        {
+          "x": 406,
+          "y": 1168,
+          "anchorLine": 63,
+          "anchorOffset": 1.400000000000034
+        },
+        {
+          "x": 408,
+          "y": 1164,
+          "anchorLine": 62,
+          "anchorOffset": 15.600000000000023
+        },
+        {
+          "x": 411,
+          "y": 1160,
+          "anchorLine": 62,
+          "anchorOffset": 11.600000000000023
+        },
+        {
+          "x": 413,
+          "y": 1155,
+          "anchorLine": 62,
+          "anchorOffset": 6.600000000000023
+        },
+        {
+          "x": 416,
+          "y": 1150,
+          "anchorLine": 62,
+          "anchorOffset": 1.6000000000000227
+        },
+        {
+          "x": 420,
+          "y": 1163.1999999999998,
+          "anchorLine": 62,
+          "anchorOffset": 14.800000000000011
+        },
+        {
+          "x": 423,
+          "y": 1159.1999999999998,
+          "anchorLine": 62,
+          "anchorOffset": 10.800000000000011
+        },
+        {
+          "x": 427,
+          "y": 1155.1999999999998,
+          "anchorLine": 62,
+          "anchorOffset": 6.800000000000011
+        },
+        {
+          "x": 430,
+          "y": 1151.1999999999998,
+          "anchorLine": 62,
+          "anchorOffset": 2.8000000000000114
+        },
+        {
+          "x": 433,
+          "y": 1165.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 17
+        },
+        {
+          "x": 435,
+          "y": 1163.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 15
+        },
+        {
+          "x": 438,
+          "y": 1160.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 12
+        },
+        {
+          "x": 441,
+          "y": 1157.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 9
+        },
+        {
+          "x": 444,
+          "y": 1155.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 7
+        },
+        {
+          "x": 446,
+          "y": 1153.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 5
+        },
+        {
+          "x": 448,
+          "y": 1151.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 3
+        },
+        {
+          "x": 451,
+          "y": 1149.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 1
+        },
+        {
+          "x": 452,
+          "y": 1148.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 0
+        },
+        {
+          "x": 453,
+          "y": 1165.6,
+          "anchorLine": 62,
+          "anchorOffset": 17.200000000000045
+        },
+        {
+          "x": 454,
+          "y": 1164.6,
+          "anchorLine": 62,
+          "anchorOffset": 16.200000000000045
+        },
+        {
+          "x": 455,
+          "y": 1163.6,
+          "anchorLine": 62,
+          "anchorOffset": 15.200000000000045
+        },
+        {
+          "x": 455,
+          "y": 1163.6,
+          "anchorLine": 62,
+          "anchorOffset": 15.200000000000045
+        },
+        {
+          "x": 456,
+          "y": 1163.6,
+          "anchorLine": 62,
+          "anchorOffset": 15.200000000000045
+        },
+        {
+          "x": 456,
+          "y": 1162.6,
+          "anchorLine": 62,
+          "anchorOffset": 14.200000000000045
+        },
+        {
+          "x": 457,
+          "y": 1162.6,
+          "anchorLine": 62,
+          "anchorOffset": 14.200000000000045
+        },
+        {
+          "x": 457,
+          "y": 1162.6,
+          "anchorLine": 62,
+          "anchorOffset": 14.200000000000045
+        },
+        {
+          "x": 457,
+          "y": 1162.6,
+          "anchorLine": 62,
+          "anchorOffset": 14.200000000000045
+        }
+      ]
+    },
+    {
+      "type": "pen",
+      "color": "#00ff00",
+      "width": 3,
+      "points": [
+        {
+          "x": 437,
+          "y": 1150.6,
+          "anchorLine": 62,
+          "anchorOffset": 2.2000000000000455
+        },
+        {
+          "x": 437,
+          "y": 1150.6,
+          "anchorLine": 62,
+          "anchorOffset": 2.2000000000000455
+        },
+        {
+          "x": 438,
+          "y": 1150.6,
+          "anchorLine": 62,
+          "anchorOffset": 2.2000000000000455
+        },
+        {
+          "x": 438,
+          "y": 1150.6,
+          "anchorLine": 62,
+          "anchorOffset": 2.2000000000000455
+        },
+        {
+          "x": 439,
+          "y": 1150.6,
+          "anchorLine": 62,
+          "anchorOffset": 2.2000000000000455
+        },
+        {
+          "x": 440,
+          "y": 1150.6,
+          "anchorLine": 62,
+          "anchorOffset": 2.2000000000000455
+        },
+        {
+          "x": 440,
+          "y": 1150.6,
+          "anchorLine": 62,
+          "anchorOffset": 2.2000000000000455
+        },
+        {
+          "x": 441,
+          "y": 1150.6,
+          "anchorLine": 62,
+          "anchorOffset": 2.2000000000000455
+        },
+        {
+          "x": 442,
+          "y": 1150.6,
+          "anchorLine": 62,
+          "anchorOffset": 2.2000000000000455
+        },
+        {
+          "x": 443,
+          "y": 1150.6,
+          "anchorLine": 62,
+          "anchorOffset": 2.2000000000000455
+        },
+        {
+          "x": 444,
+          "y": 1150.6,
+          "anchorLine": 62,
+          "anchorOffset": 2.2000000000000455
+        },
+        {
+          "x": 445,
+          "y": 1150.6,
+          "anchorLine": 62,
+          "anchorOffset": 2.2000000000000455
+        },
+        {
+          "x": 447,
+          "y": 1150.6,
+          "anchorLine": 62,
+          "anchorOffset": 2.2000000000000455
+        },
+        {
+          "x": 448,
+          "y": 1150.6,
+          "anchorLine": 62,
+          "anchorOffset": 2.2000000000000455
+        },
+        {
+          "x": 450,
+          "y": 1150.6,
+          "anchorLine": 62,
+          "anchorOffset": 2.2000000000000455
+        },
+        {
+          "x": 451,
+          "y": 1150.6,
+          "anchorLine": 62,
+          "anchorOffset": 2.2000000000000455
+        },
+        {
+          "x": 453,
+          "y": 1150.6,
+          "anchorLine": 62,
+          "anchorOffset": 2.2000000000000455
+        },
+        {
+          "x": 456,
+          "y": 1151.6,
+          "anchorLine": 62,
+          "anchorOffset": 3.2000000000000455
+        },
+        {
+          "x": 458,
+          "y": 1151.6,
+          "anchorLine": 62,
+          "anchorOffset": 3.2000000000000455
+        },
+        {
+          "x": 461,
+          "y": 1151.6,
+          "anchorLine": 62,
+          "anchorOffset": 3.2000000000000455
+        },
+        {
+          "x": 463,
+          "y": 1151.6,
+          "anchorLine": 62,
+          "anchorOffset": 3.2000000000000455
+        },
+        {
+          "x": 464,
+          "y": 1151.6,
+          "anchorLine": 62,
+          "anchorOffset": 3.2000000000000455
+        },
+        {
+          "x": 465,
+          "y": 1151.6,
+          "anchorLine": 62,
+          "anchorOffset": 3.2000000000000455
+        },
+        {
+          "x": 466,
+          "y": 1151.6,
+          "anchorLine": 62,
+          "anchorOffset": 3.2000000000000455
+        },
+        {
+          "x": 467,
+          "y": 1151.6,
+          "anchorLine": 62,
+          "anchorOffset": 3.2000000000000455
+        },
+        {
+          "x": 467,
+          "y": 1151.6,
+          "anchorLine": 62,
+          "anchorOffset": 3.2000000000000455
+        },
+        {
+          "x": 468,
+          "y": 1151.6,
+          "anchorLine": 62,
+          "anchorOffset": 3.2000000000000455
+        },
+        {
+          "x": 468,
+          "y": 1151.6,
+          "anchorLine": 62,
+          "anchorOffset": 3.2000000000000455
+        },
+        {
+          "x": 469,
+          "y": 1151.6,
+          "anchorLine": 62,
+          "anchorOffset": 3.2000000000000455
+        },
+        {
+          "x": 469,
+          "y": 1151.6,
+          "anchorLine": 62,
+          "anchorOffset": 3.2000000000000455
+        },
+        {
+          "x": 469,
+          "y": 1151.6,
+          "anchorLine": 62,
+          "anchorOffset": 3.2000000000000455
+        },
+        {
+          "x": 470,
+          "y": 1151.6,
+          "anchorLine": 62,
+          "anchorOffset": 3.2000000000000455
+        },
+        {
+          "x": 470,
+          "y": 1151.6,
+          "anchorLine": 62,
+          "anchorOffset": 3.2000000000000455
+        },
+        {
+          "x": 470,
+          "y": 1151.6,
+          "anchorLine": 62,
+          "anchorOffset": 3.2000000000000455
+        },
+        {
+          "x": 471,
+          "y": 1151.6,
+          "anchorLine": 62,
+          "anchorOffset": 3.2000000000000455
+        },
+        {
+          "x": 471,
+          "y": 1151.6,
+          "anchorLine": 62,
+          "anchorOffset": 3.2000000000000455
+        },
+        {
+          "x": 472,
+          "y": 1151.6,
+          "anchorLine": 62,
+          "anchorOffset": 3.2000000000000455
+        },
+        {
+          "x": 472,
+          "y": 1151.6,
+          "anchorLine": 62,
+          "anchorOffset": 3.2000000000000455
+        },
+        {
+          "x": 473,
+          "y": 1151.6,
+          "anchorLine": 62,
+          "anchorOffset": 3.2000000000000455
+        },
+        {
+          "x": 474,
+          "y": 1151.6,
+          "anchorLine": 62,
+          "anchorOffset": 3.2000000000000455
+        },
+        {
+          "x": 475,
+          "y": 1152.6,
+          "anchorLine": 62,
+          "anchorOffset": 4.2000000000000455
+        },
+        {
+          "x": 475,
+          "y": 1152.6,
+          "anchorLine": 62,
+          "anchorOffset": 4.2000000000000455
+        },
+        {
+          "x": 475,
+          "y": 1152.6,
+          "anchorLine": 62,
+          "anchorOffset": 4.2000000000000455
+        },
+        {
+          "x": 476,
+          "y": 1152.6,
+          "anchorLine": 62,
+          "anchorOffset": 4.2000000000000455
+        },
+        {
+          "x": 476,
+          "y": 1152.6,
+          "anchorLine": 62,
+          "anchorOffset": 4.2000000000000455
+        },
+        {
+          "x": 477,
+          "y": 1152.6,
+          "anchorLine": 62,
+          "anchorOffset": 4.2000000000000455
+        },
+        {
+          "x": 478,
+          "y": 1153.6,
+          "anchorLine": 62,
+          "anchorOffset": 5.2000000000000455
+        },
+        {
+          "x": 478,
+          "y": 1153.6,
+          "anchorLine": 62,
+          "anchorOffset": 5.2000000000000455
+        },
+        {
+          "x": 478,
+          "y": 1153.6,
+          "anchorLine": 62,
+          "anchorOffset": 5.2000000000000455
+        },
+        {
+          "x": 478,
+          "y": 1154.6,
+          "anchorLine": 62,
+          "anchorOffset": 6.2000000000000455
+        },
+        {
+          "x": 478,
+          "y": 1154.6,
+          "anchorLine": 62,
+          "anchorOffset": 6.2000000000000455
+        },
+        {
+          "x": 478,
+          "y": 1155.6,
+          "anchorLine": 62,
+          "anchorOffset": 7.2000000000000455
+        },
+        {
+          "x": 478,
+          "y": 1155.6,
+          "anchorLine": 62,
+          "anchorOffset": 7.2000000000000455
+        },
+        {
+          "x": 478,
+          "y": 1156.6,
+          "anchorLine": 62,
+          "anchorOffset": 8.200000000000045
+        },
+        {
+          "x": 478,
+          "y": 1157.6,
+          "anchorLine": 62,
+          "anchorOffset": 9.200000000000045
+        },
+        {
+          "x": 477,
+          "y": 1158.6,
+          "anchorLine": 62,
+          "anchorOffset": 10.200000000000045
+        },
+        {
+          "x": 477,
+          "y": 1159.6,
+          "anchorLine": 62,
+          "anchorOffset": 11.200000000000045
+        },
+        {
+          "x": 477,
+          "y": 1160.6,
+          "anchorLine": 62,
+          "anchorOffset": 12.200000000000045
+        },
+        {
+          "x": 477,
+          "y": 1161.6,
+          "anchorLine": 62,
+          "anchorOffset": 13.200000000000045
+        },
+        {
+          "x": 477,
+          "y": 1162.6,
+          "anchorLine": 62,
+          "anchorOffset": 14.200000000000045
+        },
+        {
+          "x": 477,
+          "y": 1163.6,
+          "anchorLine": 62,
+          "anchorOffset": 15.200000000000045
+        },
+        {
+          "x": 476,
+          "y": 1164.6,
+          "anchorLine": 62,
+          "anchorOffset": 16.200000000000045
+        },
+        {
+          "x": 476,
+          "y": 1165.6,
+          "anchorLine": 62,
+          "anchorOffset": 17.200000000000045
+        },
+        {
+          "x": 476,
+          "y": 1149.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 1
+        },
+        {
+          "x": 476,
+          "y": 1151.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 3
+        },
+        {
+          "x": 476,
+          "y": 1153.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 5
+        },
+        {
+          "x": 476,
+          "y": 1155.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 7
+        },
+        {
+          "x": 476,
+          "y": 1158.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 10
+        },
+        {
+          "x": 476,
+          "y": 1160.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 12
+        },
+        {
+          "x": 476,
+          "y": 1163.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 15
+        },
+        {
+          "x": 476,
+          "y": 1166.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 18
+        },
+        {
+          "x": 476,
+          "y": 1153.1999999999998,
+          "anchorLine": 62,
+          "anchorOffset": 4.800000000000011
+        },
+        {
+          "x": 477,
+          "y": 1156.1999999999998,
+          "anchorLine": 62,
+          "anchorOffset": 7.800000000000011
+        },
+        {
+          "x": 477,
+          "y": 1158.1999999999998,
+          "anchorLine": 62,
+          "anchorOffset": 9.800000000000011
+        },
+        {
+          "x": 477,
+          "y": 1161.1999999999998,
+          "anchorLine": 62,
+          "anchorOffset": 12.800000000000011
+        },
+        {
+          "x": 477,
+          "y": 1163.1999999999998,
+          "anchorLine": 62,
+          "anchorOffset": 14.800000000000011
+        },
+        {
+          "x": 477,
+          "y": 1166.1999999999998,
+          "anchorLine": 62,
+          "anchorOffset": 17.80000000000001
+        },
+        {
+          "x": 477,
+          "y": 1150,
+          "anchorLine": 62,
+          "anchorOffset": 1.6000000000000227
+        },
+        {
+          "x": 477,
+          "y": 1152,
+          "anchorLine": 62,
+          "anchorOffset": 3.6000000000000227
+        },
+        {
+          "x": 477,
+          "y": 1154,
+          "anchorLine": 62,
+          "anchorOffset": 5.600000000000023
+        },
+        {
+          "x": 478,
+          "y": 1155,
+          "anchorLine": 62,
+          "anchorOffset": 6.600000000000023
+        },
+        {
+          "x": 478,
+          "y": 1156,
+          "anchorLine": 62,
+          "anchorOffset": 7.600000000000023
+        },
+        {
+          "x": 478,
+          "y": 1157,
+          "anchorLine": 62,
+          "anchorOffset": 8.600000000000023
+        },
+        {
+          "x": 478,
+          "y": 1158,
+          "anchorLine": 62,
+          "anchorOffset": 9.600000000000023
+        },
+        {
+          "x": 478,
+          "y": 1158,
+          "anchorLine": 62,
+          "anchorOffset": 9.600000000000023
+        },
+        {
+          "x": 478,
+          "y": 1159,
+          "anchorLine": 62,
+          "anchorOffset": 10.600000000000023
+        }
+      ]
+    },
+    {
+      "type": "pen",
+      "color": "#00ff00",
+      "width": 3,
+      "points": [
+        {
+          "x": 526,
+          "y": 1159.6,
+          "anchorLine": 62,
+          "anchorOffset": 11.200000000000017
+        },
+        {
+          "x": 528,
+          "y": 1160.6,
+          "anchorLine": 62,
+          "anchorOffset": 12.200000000000017
+        },
+        {
+          "x": 531,
+          "y": 1164.6,
+          "anchorLine": 62,
+          "anchorOffset": 16.200000000000017
+        },
+        {
+          "x": 533,
+          "y": 1149.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 1
+        },
+        {
+          "x": 537,
+          "y": 1153.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 5
+        },
+        {
+          "x": 540,
+          "y": 1158.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 10
+        },
+        {
+          "x": 542,
+          "y": 1162.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 14
+        },
+        {
+          "x": 544,
+          "y": 1165.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 17
+        },
+        {
+          "x": 546,
+          "y": 1150.1999999999998,
+          "anchorLine": 62,
+          "anchorOffset": 1.8000000000000114
+        },
+        {
+          "x": 547,
+          "y": 1152.1999999999998,
+          "anchorLine": 62,
+          "anchorOffset": 3.8000000000000114
+        },
+        {
+          "x": 548,
+          "y": 1154.1999999999998,
+          "anchorLine": 62,
+          "anchorOffset": 5.800000000000011
+        },
+        {
+          "x": 549,
+          "y": 1155.1999999999998,
+          "anchorLine": 62,
+          "anchorOffset": 6.800000000000011
+        },
+        {
+          "x": 550,
+          "y": 1156.1999999999998,
+          "anchorLine": 62,
+          "anchorOffset": 7.800000000000011
+        },
+        {
+          "x": 551,
+          "y": 1156.1999999999998,
+          "anchorLine": 62,
+          "anchorOffset": 7.800000000000011
+        },
+        {
+          "x": 551,
+          "y": 1157.1999999999998,
+          "anchorLine": 62,
+          "anchorOffset": 8.800000000000011
+        },
+        {
+          "x": 552,
+          "y": 1157.1999999999998,
+          "anchorLine": 62,
+          "anchorOffset": 8.800000000000011
+        },
+        {
+          "x": 552,
+          "y": 1157.1999999999998,
+          "anchorLine": 62,
+          "anchorOffset": 8.800000000000011
+        },
+        {
+          "x": 552,
+          "y": 1156.1999999999998,
+          "anchorLine": 62,
+          "anchorOffset": 7.800000000000011
+        },
+        {
+          "x": 552,
+          "y": 1156.1999999999998,
+          "anchorLine": 62,
+          "anchorOffset": 7.800000000000011
+        },
+        {
+          "x": 552,
+          "y": 1155.1999999999998,
+          "anchorLine": 62,
+          "anchorOffset": 6.800000000000011
+        },
+        {
+          "x": 552,
+          "y": 1154.1999999999998,
+          "anchorLine": 62,
+          "anchorOffset": 5.800000000000011
+        },
+        {
+          "x": 552,
+          "y": 1154.1999999999998,
+          "anchorLine": 62,
+          "anchorOffset": 5.800000000000011
+        },
+        {
+          "x": 552,
+          "y": 1153.1999999999998,
+          "anchorLine": 62,
+          "anchorOffset": 4.800000000000011
+        },
+        {
+          "x": 552,
+          "y": 1152.1999999999998,
+          "anchorLine": 62,
+          "anchorOffset": 3.8000000000000114
+        },
+        {
+          "x": 552,
+          "y": 1152.1999999999998,
+          "anchorLine": 62,
+          "anchorOffset": 3.8000000000000114
+        },
+        {
+          "x": 552,
+          "y": 1151.1999999999998,
+          "anchorLine": 62,
+          "anchorOffset": 2.8000000000000114
+        },
+        {
+          "x": 552,
+          "y": 1151.1999999999998,
+          "anchorLine": 62,
+          "anchorOffset": 2.8000000000000114
+        },
+        {
+          "x": 552,
+          "y": 1150.1999999999998,
+          "anchorLine": 62,
+          "anchorOffset": 1.8000000000000114
+        },
+        {
+          "x": 551,
+          "y": 1150.1999999999998,
+          "anchorLine": 62,
+          "anchorOffset": 1.8000000000000114
+        },
+        {
+          "x": 551,
+          "y": 1149.1999999999998,
+          "anchorLine": 62,
+          "anchorOffset": 0.8000000000000114
+        },
+        {
+          "x": 551,
+          "y": 1149.1999999999998,
+          "anchorLine": 62,
+          "anchorOffset": 0.8000000000000114
+        },
+        {
+          "x": 551,
+          "y": 1149.1999999999998,
+          "anchorLine": 62,
+          "anchorOffset": 0.8000000000000114
+        },
+        {
+          "x": 551,
+          "y": 1149.1999999999998,
+          "anchorLine": 62,
+          "anchorOffset": 0.8000000000000114
+        },
+        {
+          "x": 551,
+          "y": 1166.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 18
+        },
+        {
+          "x": 551,
+          "y": 1166.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 18
+        },
+        {
+          "x": 551,
+          "y": 1166.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 18
+        },
+        {
+          "x": 551,
+          "y": 1165.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 17
+        },
+        {
+          "x": 551,
+          "y": 1165.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 17
+        },
+        {
+          "x": 552,
+          "y": 1165.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 17
+        },
+        {
+          "x": 552,
+          "y": 1165.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 17
+        },
+        {
+          "x": 553,
+          "y": 1165.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 17
+        },
+        {
+          "x": 554,
+          "y": 1165.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 17
+        },
+        {
+          "x": 555,
+          "y": 1165.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 17
+        },
+        {
+          "x": 556,
+          "y": 1165.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 17
+        },
+        {
+          "x": 557,
+          "y": 1164.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 16
+        },
+        {
+          "x": 559,
+          "y": 1163.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 15
+        },
+        {
+          "x": 561,
+          "y": 1163.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 15
+        },
+        {
+          "x": 564,
+          "y": 1161.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 13
+        },
+        {
+          "x": 567,
+          "y": 1160.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 12
+        },
+        {
+          "x": 570,
+          "y": 1158.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 10
+        },
+        {
+          "x": 573,
+          "y": 1157.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 9
+        },
+        {
+          "x": 576,
+          "y": 1155.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 7
+        },
+        {
+          "x": 579,
+          "y": 1154.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 6
+        },
+        {
+          "x": 582,
+          "y": 1152.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 4
+        },
+        {
+          "x": 584,
+          "y": 1151.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 3
+        },
+        {
+          "x": 586,
+          "y": 1149.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 1
+        },
+        {
+          "x": 587,
+          "y": 1148.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 0
+        },
+        {
+          "x": 588,
+          "y": 1165.6,
+          "anchorLine": 62,
+          "anchorOffset": 17.200000000000017
+        },
+        {
+          "x": 589,
+          "y": 1165.6,
+          "anchorLine": 62,
+          "anchorOffset": 17.200000000000017
+        },
+        {
+          "x": 589,
+          "y": 1164.6,
+          "anchorLine": 62,
+          "anchorOffset": 16.200000000000017
+        },
+        {
+          "x": 589,
+          "y": 1164.6,
+          "anchorLine": 62,
+          "anchorOffset": 16.200000000000017
+        },
+        {
+          "x": 590,
+          "y": 1163.6,
+          "anchorLine": 62,
+          "anchorOffset": 15.200000000000017
+        },
+        {
+          "x": 590,
+          "y": 1163.6,
+          "anchorLine": 62,
+          "anchorOffset": 15.200000000000017
+        },
+        {
+          "x": 590,
+          "y": 1162.6,
+          "anchorLine": 62,
+          "anchorOffset": 14.200000000000017
+        },
+        {
+          "x": 590,
+          "y": 1162.6,
+          "anchorLine": 62,
+          "anchorOffset": 14.200000000000017
+        },
+        {
+          "x": 589,
+          "y": 1161.6,
+          "anchorLine": 62,
+          "anchorOffset": 13.200000000000017
+        },
+        {
+          "x": 589,
+          "y": 1160.6,
+          "anchorLine": 62,
+          "anchorOffset": 12.200000000000017
+        },
+        {
+          "x": 588,
+          "y": 1158.6,
+          "anchorLine": 62,
+          "anchorOffset": 10.200000000000017
+        },
+        {
+          "x": 587,
+          "y": 1157.6,
+          "anchorLine": 62,
+          "anchorOffset": 9.200000000000017
+        },
+        {
+          "x": 586,
+          "y": 1155.6,
+          "anchorLine": 62,
+          "anchorOffset": 7.200000000000017
+        },
+        {
+          "x": 585,
+          "y": 1154.6,
+          "anchorLine": 62,
+          "anchorOffset": 6.200000000000017
+        },
+        {
+          "x": 583,
+          "y": 1152.6,
+          "anchorLine": 62,
+          "anchorOffset": 4.200000000000017
+        },
+        {
+          "x": 581,
+          "y": 1151.6,
+          "anchorLine": 62,
+          "anchorOffset": 3.200000000000017
+        },
+        {
+          "x": 579,
+          "y": 1149.6,
+          "anchorLine": 62,
+          "anchorOffset": 1.200000000000017
+        },
+        {
+          "x": 577,
+          "y": 1165.8,
+          "anchorLine": 62,
+          "anchorOffset": 17.400000000000006
+        },
+        {
+          "x": 575,
+          "y": 1164.8,
+          "anchorLine": 62,
+          "anchorOffset": 16.400000000000006
+        },
+        {
+          "x": 572,
+          "y": 1162.8,
+          "anchorLine": 62,
+          "anchorOffset": 14.400000000000006
+        },
+        {
+          "x": 571,
+          "y": 1161.8,
+          "anchorLine": 62,
+          "anchorOffset": 13.400000000000006
+        },
+        {
+          "x": 569,
+          "y": 1160.8,
+          "anchorLine": 62,
+          "anchorOffset": 12.400000000000006
+        },
+        {
+          "x": 566,
+          "y": 1159.8,
+          "anchorLine": 62,
+          "anchorOffset": 11.400000000000006
+        },
+        {
+          "x": 565,
+          "y": 1159.8,
+          "anchorLine": 62,
+          "anchorOffset": 11.400000000000006
+        },
+        {
+          "x": 562,
+          "y": 1158.8,
+          "anchorLine": 62,
+          "anchorOffset": 10.400000000000006
+        },
+        {
+          "x": 560,
+          "y": 1157.8,
+          "anchorLine": 62,
+          "anchorOffset": 9.400000000000006
+        },
+        {
+          "x": 558,
+          "y": 1157.8,
+          "anchorLine": 62,
+          "anchorOffset": 9.400000000000006
+        },
+        {
+          "x": 556,
+          "y": 1156.8,
+          "anchorLine": 62,
+          "anchorOffset": 8.400000000000006
+        },
+        {
+          "x": 554,
+          "y": 1155.8,
+          "anchorLine": 62,
+          "anchorOffset": 7.400000000000006
+        },
+        {
+          "x": 553,
+          "y": 1155.8,
+          "anchorLine": 62,
+          "anchorOffset": 7.400000000000006
+        },
+        {
+          "x": 552,
+          "y": 1155.8,
+          "anchorLine": 62,
+          "anchorOffset": 7.400000000000006
+        },
+        {
+          "x": 551,
+          "y": 1155.8,
+          "anchorLine": 62,
+          "anchorOffset": 7.400000000000006
+        },
+        {
+          "x": 550,
+          "y": 1155.8,
+          "anchorLine": 62,
+          "anchorOffset": 7.400000000000006
+        },
+        {
+          "x": 549,
+          "y": 1155.8,
+          "anchorLine": 62,
+          "anchorOffset": 7.400000000000006
+        },
+        {
+          "x": 548,
+          "y": 1155.8,
+          "anchorLine": 62,
+          "anchorOffset": 7.400000000000006
+        },
+        {
+          "x": 548,
+          "y": 1155.8,
+          "anchorLine": 62,
+          "anchorOffset": 7.400000000000006
+        },
+        {
+          "x": 547,
+          "y": 1155.8,
+          "anchorLine": 62,
+          "anchorOffset": 7.400000000000006
+        },
+        {
+          "x": 547,
+          "y": 1155.8,
+          "anchorLine": 62,
+          "anchorOffset": 7.400000000000006
+        },
+        {
+          "x": 546,
+          "y": 1155.8,
+          "anchorLine": 62,
+          "anchorOffset": 7.400000000000006
+        },
+        {
+          "x": 546,
+          "y": 1155.8,
+          "anchorLine": 62,
+          "anchorOffset": 7.400000000000006
+        },
+        {
+          "x": 545,
+          "y": 1155.8,
+          "anchorLine": 62,
+          "anchorOffset": 7.400000000000006
+        },
+        {
+          "x": 545,
+          "y": 1155.8,
+          "anchorLine": 62,
+          "anchorOffset": 7.400000000000006
+        }
+      ]
+    },
+    {
+      "type": "pen",
+      "color": "#00ff00",
+      "width": 3,
+      "points": [
+        {
+          "x": 586,
+          "y": 1154.8,
+          "anchorLine": 62,
+          "anchorOffset": 6.400000000000006
+        },
+        {
+          "x": 584,
+          "y": 1155.8,
+          "anchorLine": 62,
+          "anchorOffset": 7.400000000000006
+        },
+        {
+          "x": 581,
+          "y": 1157.8,
+          "anchorLine": 62,
+          "anchorOffset": 9.400000000000006
+        },
+        {
+          "x": 578,
+          "y": 1159.8,
+          "anchorLine": 62,
+          "anchorOffset": 11.400000000000006
+        },
+        {
+          "x": 576,
+          "y": 1162.8,
+          "anchorLine": 62,
+          "anchorOffset": 14.400000000000006
+        },
+        {
+          "x": 574,
+          "y": 1164.8,
+          "anchorLine": 62,
+          "anchorOffset": 16.400000000000006
+        },
+        {
+          "x": 572,
+          "y": 1148.6,
+          "anchorLine": 62,
+          "anchorOffset": 0.20000000000001705
+        },
+        {
+          "x": 571,
+          "y": 1150.6,
+          "anchorLine": 62,
+          "anchorOffset": 2.200000000000017
+        },
+        {
+          "x": 568,
+          "y": 1154.6,
+          "anchorLine": 62,
+          "anchorOffset": 6.200000000000017
+        },
+        {
+          "x": 568,
+          "y": 1155.6,
+          "anchorLine": 62,
+          "anchorOffset": 7.200000000000017
+        },
+        {
+          "x": 568,
+          "y": 1157.6,
+          "anchorLine": 62,
+          "anchorOffset": 9.200000000000017
+        },
+        {
+          "x": 568,
+          "y": 1158.6,
+          "anchorLine": 62,
+          "anchorOffset": 10.200000000000017
+        },
+        {
+          "x": 568,
+          "y": 1159.6,
+          "anchorLine": 62,
+          "anchorOffset": 11.200000000000017
+        },
+        {
+          "x": 568,
+          "y": 1161.6,
+          "anchorLine": 62,
+          "anchorOffset": 13.200000000000017
+        },
+        {
+          "x": 570,
+          "y": 1163.6,
+          "anchorLine": 62,
+          "anchorOffset": 15.200000000000017
+        },
+        {
+          "x": 573,
+          "y": 1165.6,
+          "anchorLine": 62,
+          "anchorOffset": 17.200000000000017
+        },
+        {
+          "x": 575,
+          "y": 1149.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 1
+        },
+        {
+          "x": 578,
+          "y": 1151.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 3
+        },
+        {
+          "x": 580,
+          "y": 1152.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 4
+        },
+        {
+          "x": 583,
+          "y": 1154.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 6
+        },
+        {
+          "x": 585,
+          "y": 1155.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 7
+        },
+        {
+          "x": 587,
+          "y": 1156.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 8
+        },
+        {
+          "x": 589,
+          "y": 1156.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 8
+        },
+        {
+          "x": 590,
+          "y": 1156.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 8
+        },
+        {
+          "x": 591,
+          "y": 1157.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 9
+        },
+        {
+          "x": 592,
+          "y": 1157.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 9
+        },
+        {
+          "x": 593,
+          "y": 1157.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 9
+        },
+        {
+          "x": 593,
+          "y": 1157.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 9
+        },
+        {
+          "x": 594,
+          "y": 1157.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 9
+        },
+        {
+          "x": 594,
+          "y": 1157.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 9
+        },
+        {
+          "x": 594,
+          "y": 1157.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 9
+        },
+        {
+          "x": 595,
+          "y": 1157.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 9
+        },
+        {
+          "x": 595,
+          "y": 1157.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 9
+        },
+        {
+          "x": 595,
+          "y": 1157.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 9
+        },
+        {
+          "x": 596,
+          "y": 1157.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 9
+        },
+        {
+          "x": 596,
+          "y": 1155.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 7
+        },
+        {
+          "x": 596,
+          "y": 1154.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 6
+        },
+        {
+          "x": 596,
+          "y": 1152.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 4
+        },
+        {
+          "x": 596,
+          "y": 1150.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 2
+        },
+        {
+          "x": 596,
+          "y": 1148.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 0
+        },
+        {
+          "x": 596,
+          "y": 1164.6,
+          "anchorLine": 62,
+          "anchorOffset": 16.200000000000017
+        },
+        {
+          "x": 595,
+          "y": 1161.6,
+          "anchorLine": 62,
+          "anchorOffset": 13.200000000000017
+        },
+        {
+          "x": 594,
+          "y": 1158.6,
+          "anchorLine": 62,
+          "anchorOffset": 10.200000000000017
+        },
+        {
+          "x": 593,
+          "y": 1155.6,
+          "anchorLine": 62,
+          "anchorOffset": 7.200000000000017
+        },
+        {
+          "x": 593,
+          "y": 1153.6,
+          "anchorLine": 62,
+          "anchorOffset": 5.200000000000017
+        },
+        {
+          "x": 592,
+          "y": 1151.6,
+          "anchorLine": 62,
+          "anchorOffset": 3.200000000000017
+        },
+        {
+          "x": 591,
+          "y": 1149.6,
+          "anchorLine": 62,
+          "anchorOffset": 1.200000000000017
+        },
+        {
+          "x": 590,
+          "y": 1148.6,
+          "anchorLine": 62,
+          "anchorOffset": 0.20000000000001705
+        },
+        {
+          "x": 589,
+          "y": 1164.8,
+          "anchorLine": 62,
+          "anchorOffset": 16.400000000000006
+        },
+        {
+          "x": 588,
+          "y": 1163.8,
+          "anchorLine": 62,
+          "anchorOffset": 15.400000000000006
+        },
+        {
+          "x": 587,
+          "y": 1162.8,
+          "anchorLine": 62,
+          "anchorOffset": 14.400000000000006
+        },
+        {
+          "x": 587,
+          "y": 1162.8,
+          "anchorLine": 62,
+          "anchorOffset": 14.400000000000006
+        },
+        {
+          "x": 586,
+          "y": 1161.8,
+          "anchorLine": 62,
+          "anchorOffset": 13.400000000000006
+        },
+        {
+          "x": 586,
+          "y": 1160.8,
+          "anchorLine": 62,
+          "anchorOffset": 12.400000000000006
+        },
+        {
+          "x": 585,
+          "y": 1160.8,
+          "anchorLine": 62,
+          "anchorOffset": 12.400000000000006
+        },
+        {
+          "x": 585,
+          "y": 1160.8,
+          "anchorLine": 62,
+          "anchorOffset": 12.400000000000006
+        },
+        {
+          "x": 585,
+          "y": 1160.8,
+          "anchorLine": 62,
+          "anchorOffset": 12.400000000000006
+        },
+        {
+          "x": 585,
+          "y": 1160.8,
+          "anchorLine": 62,
+          "anchorOffset": 12.400000000000006
+        },
+        {
+          "x": 585,
+          "y": 1160.8,
+          "anchorLine": 62,
+          "anchorOffset": 12.400000000000006
+        },
+        {
+          "x": 587,
+          "y": 1160.8,
+          "anchorLine": 62,
+          "anchorOffset": 12.400000000000006
+        },
+        {
+          "x": 589,
+          "y": 1161.8,
+          "anchorLine": 62,
+          "anchorOffset": 13.400000000000006
+        },
+        {
+          "x": 591,
+          "y": 1161.8,
+          "anchorLine": 62,
+          "anchorOffset": 13.400000000000006
+        },
+        {
+          "x": 593,
+          "y": 1162.8,
+          "anchorLine": 62,
+          "anchorOffset": 14.400000000000006
+        },
+        {
+          "x": 595,
+          "y": 1162.8,
+          "anchorLine": 62,
+          "anchorOffset": 14.400000000000006
+        },
+        {
+          "x": 596,
+          "y": 1162.8,
+          "anchorLine": 62,
+          "anchorOffset": 14.400000000000006
+        },
+        {
+          "x": 598,
+          "y": 1163.8,
+          "anchorLine": 62,
+          "anchorOffset": 15.400000000000006
+        },
+        {
+          "x": 599,
+          "y": 1163.8,
+          "anchorLine": 62,
+          "anchorOffset": 15.400000000000006
+        },
+        {
+          "x": 601,
+          "y": 1163.8,
+          "anchorLine": 62,
+          "anchorOffset": 15.400000000000006
+        },
+        {
+          "x": 602,
+          "y": 1163.8,
+          "anchorLine": 62,
+          "anchorOffset": 15.400000000000006
+        },
+        {
+          "x": 603,
+          "y": 1163.8,
+          "anchorLine": 62,
+          "anchorOffset": 15.400000000000006
+        },
+        {
+          "x": 603,
+          "y": 1163.8,
+          "anchorLine": 62,
+          "anchorOffset": 15.400000000000006
+        },
+        {
+          "x": 604,
+          "y": 1163.8,
+          "anchorLine": 62,
+          "anchorOffset": 15.400000000000006
+        },
+        {
+          "x": 604,
+          "y": 1163.8,
+          "anchorLine": 62,
+          "anchorOffset": 15.400000000000006
+        },
+        {
+          "x": 604,
+          "y": 1163.8,
+          "anchorLine": 62,
+          "anchorOffset": 15.400000000000006
+        },
+        {
+          "x": 604,
+          "y": 1163.8,
+          "anchorLine": 62,
+          "anchorOffset": 15.400000000000006
+        },
+        {
+          "x": 604,
+          "y": 1162.8,
+          "anchorLine": 62,
+          "anchorOffset": 14.400000000000006
+        }
+      ]
+    },
+    {
+      "type": "pen",
+      "color": "#00ff00",
+      "width": 3,
+      "points": [
+        {
+          "x": 597,
+          "y": 1148.6,
+          "anchorLine": 62,
+          "anchorOffset": 0.20000000000004547
+        },
+        {
+          "x": 601,
+          "y": 1150.6,
+          "anchorLine": 62,
+          "anchorOffset": 2.2000000000000455
+        },
+        {
+          "x": 612,
+          "y": 1156.6,
+          "anchorLine": 62,
+          "anchorOffset": 8.200000000000045
+        },
+        {
+          "x": 618,
+          "y": 1159.6,
+          "anchorLine": 62,
+          "anchorOffset": 11.200000000000045
+        },
+        {
+          "x": 625,
+          "y": 1163.6,
+          "anchorLine": 62,
+          "anchorOffset": 15.200000000000045
+        },
+        {
+          "x": 632,
+          "y": 1148.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 0
+        },
+        {
+          "x": 638,
+          "y": 1152.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 4
+        },
+        {
+          "x": 645,
+          "y": 1155.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 7
+        },
+        {
+          "x": 650,
+          "y": 1157.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 9
+        },
+        {
+          "x": 655,
+          "y": 1160.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 12
+        },
+        {
+          "x": 658,
+          "y": 1162.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 14
+        },
+        {
+          "x": 660,
+          "y": 1163.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 15
+        },
+        {
+          "x": 662,
+          "y": 1164.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 16
+        },
+        {
+          "x": 663,
+          "y": 1164.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 16
+        },
+        {
+          "x": 664,
+          "y": 1164.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 16
+        },
+        {
+          "x": 664,
+          "y": 1164.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 16
+        }
+      ]
+    },
+    {
+      "type": "pen",
+      "color": "#00ff00",
+      "width": 3,
+      "points": [
+        {
+          "x": 603,
+          "y": 1152.6,
+          "anchorLine": 62,
+          "anchorOffset": 4.2000000000000455
+        },
+        {
+          "x": 603,
+          "y": 1149.6,
+          "anchorLine": 62,
+          "anchorOffset": 1.2000000000000455
+        },
+        {
+          "x": 603,
+          "y": 1162.7999999999997,
+          "anchorLine": 62,
+          "anchorOffset": 14.399999999999977
+        },
+        {
+          "x": 603,
+          "y": 1157.7999999999997,
+          "anchorLine": 62,
+          "anchorOffset": 9.399999999999977
+        },
+        {
+          "x": 603,
+          "y": 1152.7999999999997,
+          "anchorLine": 62,
+          "anchorOffset": 4.399999999999977
+        },
+        {
+          "x": 603,
+          "y": 1165,
+          "anchorLine": 62,
+          "anchorOffset": 16.600000000000023
+        },
+        {
+          "x": 603,
+          "y": 1160,
+          "anchorLine": 62,
+          "anchorOffset": 11.600000000000023
+        },
+        {
+          "x": 604,
+          "y": 1155,
+          "anchorLine": 62,
+          "anchorOffset": 6.600000000000023
+        },
+        {
+          "x": 604,
+          "y": 1151,
+          "anchorLine": 62,
+          "anchorOffset": 2.6000000000000227
+        },
+        {
+          "x": 604,
+          "y": 1165.1999999999998,
+          "anchorLine": 62,
+          "anchorOffset": 16.80000000000001
+        },
+        {
+          "x": 604,
+          "y": 1162.1999999999998,
+          "anchorLine": 62,
+          "anchorOffset": 13.800000000000011
+        },
+        {
+          "x": 604,
+          "y": 1159.1999999999998,
+          "anchorLine": 62,
+          "anchorOffset": 10.800000000000011
+        },
+        {
+          "x": 604,
+          "y": 1157.1999999999998,
+          "anchorLine": 62,
+          "anchorOffset": 8.800000000000011
+        },
+        {
+          "x": 605,
+          "y": 1154.1999999999998,
+          "anchorLine": 62,
+          "anchorOffset": 5.800000000000011
+        },
+        {
+          "x": 605,
+          "y": 1153.1999999999998,
+          "anchorLine": 62,
+          "anchorOffset": 4.800000000000011
+        },
+        {
+          "x": 605,
+          "y": 1150.1999999999998,
+          "anchorLine": 62,
+          "anchorOffset": 1.8000000000000114
+        },
+        {
+          "x": 605,
+          "y": 1150.1999999999998,
+          "anchorLine": 62,
+          "anchorOffset": 1.8000000000000114
+        },
+        {
+          "x": 606,
+          "y": 1149.1999999999998,
+          "anchorLine": 62,
+          "anchorOffset": 0.8000000000000114
+        },
+        {
+          "x": 606,
+          "y": 1166.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 18
+        },
+        {
+          "x": 607,
+          "y": 1165.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 17
+        },
+        {
+          "x": 607,
+          "y": 1165.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 17
+        },
+        {
+          "x": 608,
+          "y": 1165.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 17
+        },
+        {
+          "x": 609,
+          "y": 1164.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 16
+        },
+        {
+          "x": 610,
+          "y": 1164.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 16
+        },
+        {
+          "x": 611,
+          "y": 1163.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 15
+        },
+        {
+          "x": 613,
+          "y": 1163.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 15
+        },
+        {
+          "x": 615,
+          "y": 1163.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 15
+        },
+        {
+          "x": 618,
+          "y": 1163.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 15
+        },
+        {
+          "x": 623,
+          "y": 1163.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 15
+        },
+        {
+          "x": 627,
+          "y": 1163.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 15
+        },
+        {
+          "x": 631,
+          "y": 1163.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 15
+        },
+        {
+          "x": 635,
+          "y": 1164.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 16
+        },
+        {
+          "x": 639,
+          "y": 1165.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 17
+        },
+        {
+          "x": 642,
+          "y": 1166.3999999999999,
+          "anchorLine": 62,
+          "anchorOffset": 18
+        },
+        {
+          "x": 645,
+          "y": 1150.1999999999998,
+          "anchorLine": 62,
+          "anchorOffset": 1.8000000000000114
+        },
+        {
+          "x": 647,
+          "y": 1151.1999999999998,
+          "anchorLine": 62,
+          "anchorOffset": 2.8000000000000114
+        },
+        {
+          "x": 649,
+          "y": 1152.1999999999998,
+          "anchorLine": 62,
+          "anchorOffset": 3.8000000000000114
+        },
+        {
+          "x": 650,
+          "y": 1153.1999999999998,
+          "anchorLine": 62,
+          "anchorOffset": 4.800000000000011
+        },
+        {
+          "x": 651,
+          "y": 1154.1999999999998,
+          "anchorLine": 62,
+          "anchorOffset": 5.800000000000011
+        },
+        {
+          "x": 652,
+          "y": 1155.1999999999998,
+          "anchorLine": 62,
+          "anchorOffset": 6.800000000000011
+        },
+        {
+          "x": 652,
+          "y": 1155.1999999999998,
+          "anchorLine": 62,
+          "anchorOffset": 6.800000000000011
+        },
+        {
+          "x": 653,
+          "y": 1156.1999999999998,
+          "anchorLine": 62,
+          "anchorOffset": 7.800000000000011
+        },
+        {
+          "x": 653,
+          "y": 1157.1999999999998,
+          "anchorLine": 62,
+          "anchorOffset": 8.800000000000011
+        },
+        {
+          "x": 653,
+          "y": 1157.1999999999998,
+          "anchorLine": 62,
+          "anchorOffset": 8.800000000000011
+        },
+        {
+          "x": 653,
+          "y": 1158.1999999999998,
+          "anchorLine": 62,
+          "anchorOffset": 9.800000000000011
+        },
+        {
+          "x": 653,
+          "y": 1160.1999999999998,
+          "anchorLine": 62,
+          "anchorOffset": 11.800000000000011
+        },
+        {
+          "x": 653,
+          "y": 1161.1999999999998,
+          "anchorLine": 62,
+          "anchorOffset": 12.800000000000011
+        },
+        {
+          "x": 653,
+          "y": 1163.1999999999998,
+          "anchorLine": 62,
+          "anchorOffset": 14.800000000000011
+        },
+        {
+          "x": 653,
+          "y": 1166.1999999999998,
+          "anchorLine": 62,
+          "anchorOffset": 17.80000000000001
+        },
+        {
+          "x": 652,
+          "y": 1150,
+          "anchorLine": 62,
+          "anchorOffset": 1.6000000000000227
+        },
+        {
+          "x": 651,
+          "y": 1153,
+          "anchorLine": 62,
+          "anchorOffset": 4.600000000000023
+        },
+        {
+          "x": 650,
+          "y": 1156,
+          "anchorLine": 62,
+          "anchorOffset": 7.600000000000023
+        },
+        {
+          "x": 649,
+          "y": 1159,
+          "anchorLine": 62,
+          "anchorOffset": 10.600000000000023
+        },
+        {
+          "x": 648,
+          "y": 1162,
+          "anchorLine": 62,
+          "anchorOffset": 13.600000000000023
+        },
+        {
+          "x": 646,
+          "y": 1165,
+          "anchorLine": 62,
+          "anchorOffset": 16.600000000000023
+        },
+        {
+          "x": 645,
+          "y": 1149.7999999999997,
+          "anchorLine": 62,
+          "anchorOffset": 1.3999999999999773
+        },
+        {
+          "x": 644,
+          "y": 1151.7999999999997,
+          "anchorLine": 62,
+          "anchorOffset": 3.3999999999999773
+        },
+        {
+          "x": 642,
+          "y": 1154.7999999999997,
+          "anchorLine": 62,
+          "anchorOffset": 6.399999999999977
+        },
+        {
+          "x": 641,
+          "y": 1156.7999999999997,
+          "anchorLine": 62,
+          "anchorOffset": 8.399999999999977
+        },
+        {
+          "x": 639,
+          "y": 1158.7999999999997,
+          "anchorLine": 62,
+          "anchorOffset": 10.399999999999977
+        },
+        {
+          "x": 638,
+          "y": 1160.7999999999997,
+          "anchorLine": 62,
+          "anchorOffset": 12.399999999999977
+        },
+        {
+          "x": 637,
+          "y": 1161.7999999999997,
+          "anchorLine": 62,
+          "anchorOffset": 13.399999999999977
+        },
+        {
+          "x": 636,
+          "y": 1162.7999999999997,
+          "anchorLine": 62,
+          "anchorOffset": 14.399999999999977
+        },
+        {
+          "x": 635,
+          "y": 1163.7999999999997,
+          "anchorLine": 62,
+          "anchorOffset": 15.399999999999977
+        },
+        {
+          "x": 634,
+          "y": 1164.7999999999997,
+          "anchorLine": 62,
+          "anchorOffset": 16.399999999999977
+        },
+        {
+          "x": 633,
+          "y": 1165.7999999999997,
+          "anchorLine": 62,
+          "anchorOffset": 17.399999999999977
+        },
+        {
+          "x": 632,
+          "y": 1148.6,
+          "anchorLine": 62,
+          "anchorOffset": 0.20000000000004547
+        },
+        {
+          "x": 631,
+          "y": 1149.6,
+          "anchorLine": 62,
+          "anchorOffset": 1.2000000000000455
+        },
+        {
+          "x": 630,
+          "y": 1150.6,
+          "anchorLine": 62,
+          "anchorOffset": 2.2000000000000455
+        },
+        {
+          "x": 629,
+          "y": 1151.6,
+          "anchorLine": 62,
+          "anchorOffset": 3.2000000000000455
+        },
+        {
+          "x": 628,
+          "y": 1151.6,
+          "anchorLine": 62,
+          "anchorOffset": 3.2000000000000455
+        },
+        {
+          "x": 627,
+          "y": 1152.6,
+          "anchorLine": 62,
+          "anchorOffset": 4.2000000000000455
+        },
+        {
+          "x": 626,
+          "y": 1152.6,
+          "anchorLine": 62,
+          "anchorOffset": 4.2000000000000455
+        },
+        {
+          "x": 625,
+          "y": 1153.6,
+          "anchorLine": 62,
+          "anchorOffset": 5.2000000000000455
+        },
+        {
+          "x": 625,
+          "y": 1153.6,
+          "anchorLine": 62,
+          "anchorOffset": 5.2000000000000455
+        },
+        {
+          "x": 624,
+          "y": 1153.6,
+          "anchorLine": 62,
+          "anchorOffset": 5.2000000000000455
+        },
+        {
+          "x": 624,
+          "y": 1153.6,
+          "anchorLine": 62,
+          "anchorOffset": 5.2000000000000455
+        },
+        {
+          "x": 623,
+          "y": 1154.6,
+          "anchorLine": 62,
+          "anchorOffset": 6.2000000000000455
+        },
+        {
+          "x": 622,
+          "y": 1154.6,
+          "anchorLine": 62,
+          "anchorOffset": 6.2000000000000455
+        },
+        {
+          "x": 622,
+          "y": 1155.6,
+          "anchorLine": 62,
+          "anchorOffset": 7.2000000000000455
+        },
+        {
+          "x": 621,
+          "y": 1155.6,
+          "anchorLine": 62,
+          "anchorOffset": 7.2000000000000455
+        },
+        {
+          "x": 621,
+          "y": 1156.6,
+          "anchorLine": 62,
+          "anchorOffset": 8.200000000000045
+        },
+        {
+          "x": 620,
+          "y": 1156.6,
+          "anchorLine": 62,
+          "anchorOffset": 8.200000000000045
+        },
+        {
+          "x": 620,
+          "y": 1157.6,
+          "anchorLine": 62,
+          "anchorOffset": 9.200000000000045
+        },
+        {
+          "x": 620,
+          "y": 1157.6,
+          "anchorLine": 62,
+          "anchorOffset": 9.200000000000045
+        },
+        {
+          "x": 620,
+          "y": 1158.6,
+          "anchorLine": 62,
+          "anchorOffset": 10.200000000000045
+        },
+        {
+          "x": 620,
+          "y": 1158.6,
+          "anchorLine": 62,
+          "anchorOffset": 10.200000000000045
+        },
+        {
+          "x": 619,
+          "y": 1159.6,
+          "anchorLine": 62,
+          "anchorOffset": 11.200000000000045
+        },
+        {
+          "x": 619,
+          "y": 1160.6,
+          "anchorLine": 62,
+          "anchorOffset": 12.200000000000045
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "eant ot write ooublic nad private routes in here if comdtion cehck the session and checlk the routes after that go fr the page\n",
+      "x": 692,
+      "y": 1157,
+      "width": 296,
+      "color": "#00ff00",
+      "fontSize": "24",
+      "fontFamily": "Arial",
+      "anchorLine": 62,
+      "anchorOffset": 8.600000000000023
+    },
+    {
+      "type": "pen",
+      "color": "#00ff00",
+      "width": 3,
+      "points": [
+        {
+          "x": 1019,
+          "y": 1483,
+          "anchorLine": 80,
+          "anchorOffset": 7
+        },
+        {
+          "x": 1020,
+          "y": 1484,
+          "anchorLine": 80,
+          "anchorOffset": 8
+        }
+      ]
+    },
+    {
+      "type": "pen",
+      "color": "#00ff00",
+      "width": 3,
+      "points": [
+        {
+          "x": 397,
+          "y": 271
+        }
+      ]
+    },
+    {
+      "type": "pen",
+      "color": "#00ff00",
+      "width": 3,
+      "points": [
+        {
+          "x": 235,
+          "y": 354
+        }
+      ]
+    }
+  ]
+}
+CODEDRAWER:END */

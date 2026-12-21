@@ -12,6 +12,7 @@ import {
   RegisterFormValues,
   registerSchema,
 } from "@/features/auth/schemas/register.schema";
+import { authClient } from "@/lib/better-auth/auth-client";
 
 export default function RegisterPage() {
   const router = useRouter();
@@ -31,7 +32,23 @@ export default function RegisterPage() {
     },
   });
 
-  async function onSubmit(values: RegisterFormValues) {}
+  async function onSubmit(values: RegisterFormValues) {
+    try {
+      const { error } = await authClient.signUp.email({
+        name: values.name,
+        email: values.email,
+        password: values.password,
+      });
+
+      if (error) {
+        setServerError(error?.message ?? "invalid");
+        return;
+      }
+
+      router.replace("/");
+      router.refresh();
+    } catch {}
+  }
 
   return (
     <AuthLayout
