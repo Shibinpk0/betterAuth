@@ -21,10 +21,13 @@ import type { NextRequest } from "next/server";
 import { auth } from "@/lib/better-auth/auth";
 
 // Routes accessible without login
-const publicRoutes = ["/login", "/register"];
+// const publicRoutes = ["/login", "/register"];
+const publicRoutes = ["/login", "/register", "/two-factor"];
 
 // Routes accessible only after login
-const privateRoutes = ["/", "/dashboard"];
+// const privateRoutes = ["/", "/dashboard"];
+
+const privateRoutes = ["/", "/dashboard", "/settings"];
 
 export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
